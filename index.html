@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven days to your first handstand on the wall — Mostafa Shelpaya</title>
+<meta name="description" content="The first week of a twelve-week beginner handstand program, free. One drill a day, fifteen minutes, no kicking up until day three.">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230b0e13%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%2312b981%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="rail" aria-hidden="true"></div>
+<main class="wrap">
+
+  <header>
+    <p class="kicker">Free · Seven days · Fifteen minutes a day</p>
+    <h1>Thirty seconds upside&nbsp;down, in seven days.</h1>
+    <p class="lede">This is the first week of my twelve-week beginner handstand program, given away as it is. One drill a day, fifteen minutes, and nothing to kick up until day three.</p>
+
+    <form id="signup" action="__ENDPOINT__" method="post" target="sink" novalidate>
+      <div class="field">
+        <input type="email" id="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <button type="submit">Send me day one</button>
+      </div>
+      <input type="hidden" name="source" value="landing">
+      <p class="micro">One short email a day for seven days, then nothing. No other email, no list to be sold.</p>
+    </form>
+    <iframe name="sink" id="sink" hidden title="signup"></iframe>
+
+    <div class="thanks" id="thanks">
+      <p>You're in. Day one is on its way to your inbox. If it hasn't landed in a few minutes, look in spam and drag it out, that teaches your mail app to keep the rest.</p>
+      <a class="big" href="week.html">Or start now: open the seven days →</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>What the seven days are</h2>
+    <ul class="days">
+      <li><span class="n">1</span><span><span class="t">Wrist prep</span><br><span class="d">Four moves, two minutes. The part everyone skips and then blames their shoulders for.</span></span></li>
+      <li><span class="n">2</span><span><span class="t">Come down safely</span><br><span class="d">The way down, before the way up. This is what makes the wall stop being frightening.</span></span></li>
+      <li><span class="n">3</span><span><span class="t">Wall walk</span><br><span class="d">First time upside down, with your hands in charge.</span></span></li>
+      <li><span class="n">4</span><span><span class="t">Chest to wall</span><br><span class="d">Borrowing the wall's straight line: ribs down, arms straight, twenty seconds.</span></span></li>
+      <li><span class="n">5</span><span><span class="t">Hollow hold</span><br><span class="d">The shape that stops you folding in half the moment you leave the wall.</span></span></li>
+      <li><span class="n">6</span><span><span class="t">Your first full session</span><br><span class="d">All of it, in the order the program uses, in fifteen minutes.</span></span></li>
+      <li><span class="n">7</span><span><span class="t">The test</span><br><span class="d">Thirty seconds on the wall, clean, and one photo. That's the pass mark for the first two weeks.</span></span></li>
+    </ul>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Who this is not for</h2>
+    <ul class="plain">
+      <li>Anyone who can already hold a freestanding handstand. You'd be bored by day one.</li>
+      <li>Anyone with a wrist, elbow or shoulder injury that still hurts. Get it looked at first; this is not a rehabilitation plan.</li>
+      <li>Anyone looking for a workout. Seven days of this is skill practice, not training to sweat. If you want to be tired, train after it, not instead of it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What you need</h2>
+    <ul class="plain">
+      <li><strong>A clear wall</strong> and about two metres of floor in front of it. Nothing under your hands.</li>
+      <li><strong>Fifteen minutes a day.</strong> Same time each day works better than "when I get to it".</li>
+      <li><strong>No equipment.</strong> No bar, no rings, no mat needed.</li>
+    </ul>
+  </section>
+
+  <hr class="rule">
+
+  <section>
+    <h2>One thing you can do that the emails can't</h2>
+    <p class="note" style="margin-top:8px">Record yourself on any day and send me the video. I'll watch it and tell you what's wrong with it, in words you can act on that day. That is the whole point of coaching, and it is the part most programs sell without delivering.</p>
+    <p style="margin-top:14px"><a href="https://wa.me/201004079223">Send the video on WhatsApp →</a></p>
+  </section>
+
+  <footer>
+    <p>Prepared by Mostafa Shelpaya · <a href="https://mostafashelpaya.github.io/coaching/">Coaching</a></p>
+  </footer>
+
+</main>
+<script>
+(function () {
+  var form = document.getElementById('signup');
+  var thanks = document.getElementById('thanks');
+  var email = document.getElementById('email');
+  form.addEventListener('submit', function (e) {
+    var v = (email.value || '').trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) {
+      e.preventDefault();
+      email.focus();
+      email.setAttribute('aria-invalid', 'true');
+      return;
+    }
+    // The form posts into a hidden iframe: no CORS, no page reload.
+    setTimeout(function () {
+      form.style.display = 'none';
+      thanks.className = 'thanks on';
+      thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 900);
+  });
+})();
+</script>
+</body>
+</html>
