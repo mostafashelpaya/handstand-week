@@ -101,3 +101,16 @@ footer a { color: var(--ink-3); }
 .thanks.on { display: block; }
 .thanks p { font-size: 13.5px; color: var(--ink-2); }
 .thanks a.big { display: inline-block; margin-top: 12px; color: var(--teal); font-weight: 600; }
+
+.ar {
+  font-family: "SF Arabic", "Geeza Pro", "Noto Sans Arabic", Inter, sans-serif;
+  line-height: 1.95;
+  color: var(--ink-3);
+}
+
+.next { margin-top: 26px; padding: 18px 18px 20px; border: 1px solid var(--hairline); border-radius: 2px; }
+.next p { font-size: 13.5px; color: var(--ink-2); }
+.next .kicker { margin-bottom: 8px; }
+.next .next-link { margin-top: 12px; }
+.next .next-link a { color: var(--teal); font-weight: 600; text-decoration: none; }
+.next .ar { margin-top: 10px; }
