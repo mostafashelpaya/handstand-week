@@ -123,3 +123,6 @@ footer a { color: var(--ink-3); }
 .gate-line { font-size: 13.5px; color: var(--ink-2); }
 .gate-line.ar { margin-top: 8px; }
 .gate form { margin-top: 16px; }
+
+.plain-note { margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+.plain-note.ar { margin-top: 4px; color: var(--ink-3); }
