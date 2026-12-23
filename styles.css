@@ -51,13 +51,13 @@ section { margin-top: 44px; }
 /* form */
 form { margin-top: 22px; }
 .field { display: flex; gap: 8px; flex-wrap: wrap; }
-input[type=email] {
+.field input {
   flex: 1 1 200px; min-width: 0;
   background: #0f141a; color: var(--ink);
   border: 1px solid var(--hairline); border-radius: 2px;
   padding: 12px 13px; font: inherit; font-size: 14px;
 }
-input[type=email]:focus { outline: none; border-color: rgba(18, 185, 129, 0.55); }
+.field input:focus { outline: none; border-color: rgba(18, 185, 129, 0.55); }
 button {
   flex: 0 0 auto; cursor: pointer;
   background: var(--teal); color: #04140d; border: 0; border-radius: 2px;
@@ -114,3 +114,12 @@ footer a { color: var(--ink-3); }
 .next .next-link { margin-top: 12px; }
 .next .next-link a { color: var(--teal); font-weight: 600; text-decoration: none; }
 .next .ar { margin-top: 10px; }
+
+.gate {
+  margin-top: 26px; padding: 18px;
+  border: 1px solid rgba(18, 185, 129, 0.4); border-radius: 2px;
+}
+.gate .kicker { margin-bottom: 10px; }
+.gate-line { font-size: 13.5px; color: var(--ink-2); }
+.gate-line.ar { margin-top: 8px; }
+.gate form { margin-top: 16px; }

@@ -21,6 +21,23 @@
     <p class="micro" style="margin-top:16px">Clear wall, two metres of floor, nothing under your hands. Sharp wrist, elbow or shoulder pain: stop for the day.</p>
   </header>
 
+  <section class="gate" id="gate">
+    <p class="kicker">Before the seven days</p>
+    <p class="gate-line">Put your email or your WhatsApp number and the seven days open. One short message a day, then nothing.</p>
+    <p class="gate-line ar" dir="rtl" lang="ar">اكتب إيميلك أو رقم واتساب وتفتح السبعة أيام. رسالة قصيرة كل يوم، وبعدها مفيش حاجة.</p>
+    <form id="gateform" action="https://script.google.com/macros/s/AKfycbzV87CganuUOGPRltCkfHwqJQdL7MtIoPSNsV63NPfotnmmCgec_kA6vhC0r59dV7ae/exec" method="post" target="gatesink" novalidate>
+      <div class="field">
+        <input type="text" id="gcontact" name="email" placeholder="Email or WhatsApp number" autocomplete="email" required>
+        <button type="submit">Open the seven days</button>
+      </div>
+      <input type="hidden" name="source" value="week">
+      <p class="micro">No sign-in, nothing to install. A number gets a message from me on WhatsApp; an email gets the seven days by email.</p>
+    </form>
+    <iframe name="gatesink" id="gatesink" hidden title="signup"></iframe>
+  </section>
+
+<div id="days" hidden>
+
   <article class="day">
     <p class="kicker">Day one</p>
     <h2>Wrist prep</h2>
@@ -133,10 +150,46 @@
     <p class="next-link ar" dir="rtl" lang="ar"><a href="https://mostafaassist.gumroad.com/l/handstand-program">البرنامج كامل · ٣٩ دولار ←</a></p>
   </section>
 
+
+  </div>
   <footer>
     <p>Prepared by Mostafa Shelpaya · <a href="https://mostafashelpaya.github.io/coaching/">Coaching</a> · <a href="index.html">The seven days, by email</a></p>
   </footer>
 
 </main>
+<script>
+(function () {
+  var KEY = 'hw_access';
+  var gate = document.getElementById('gate');
+  var days = document.getElementById('days');
+  var form = document.getElementById('gateform');
+  var input = document.getElementById('gcontact');
+
+  function isEmail(v) { return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); }
+  function isPhone(v) { var d = v.replace(/[^\d]/g, ''); return d.length >= 8 && d.length <= 15; }
+  function unlock() { days.hidden = false; gate.hidden = true; }
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved) unlock();
+
+  form.addEventListener('submit', function (e) {
+    var v = (input.value || '').trim();
+    if (!isEmail(v) && !isPhone(v)) {
+      e.preventDefault();
+      input.focus();
+      input.setAttribute('aria-invalid', 'true');
+      return;
+    }
+    try { localStorage.setItem(KEY, isEmail(v) ? 'email' : 'whatsapp'); } catch (err) {}
+    // The form posts into a hidden iframe: no CORS, no page reload.
+    setTimeout(function () {
+      unlock();
+      var top = days.getBoundingClientRect().top + window.pageYOffset - 20;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }, 900);
+  });
+})();
+</script>
 </body>
 </html>

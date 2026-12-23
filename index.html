@@ -20,16 +20,16 @@
 
     <form id="signup" action="https://script.google.com/macros/s/AKfycbzV87CganuUOGPRltCkfHwqJQdL7MtIoPSNsV63NPfotnmmCgec_kA6vhC0r59dV7ae/exec" method="post" target="sink" novalidate>
       <div class="field">
-        <input type="email" id="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <input type="text" id="email" name="email" placeholder="Email or WhatsApp number" autocomplete="email" required>
         <button type="submit">Send me day one</button>
       </div>
       <input type="hidden" name="source" value="landing">
-      <p class="micro">One short email a day for seven days, then nothing. No other email, no list to be sold.</p>
+      <p class="micro">One short message a day for seven days, then nothing. No other messages, no list to be sold.</p>
     </form>
     <iframe name="sink" id="sink" hidden title="signup"></iframe>
 
     <div class="thanks" id="thanks">
-      <p>You're in. Day one is on its way to your inbox. If it hasn't landed in a few minutes, look in spam and drag it out, that teaches your mail app to keep the rest.</p>
+      <p id="thanks-msg">You're in. Day one is on its way to your inbox. If it hasn't landed in a few minutes, look in spam and drag it out, that teaches your mail app to keep the rest.</p>
       <a class="big" href="week.html">Or start now: open the seven days →</a>
     </div>
   </header>
@@ -87,14 +87,25 @@
 (function () {
   var form = document.getElementById('signup');
   var thanks = document.getElementById('thanks');
-  var email = document.getElementById('email');
+  var msg = document.getElementById('thanks-msg');
+  var field = document.getElementById('email');
+
+  function isEmail(v) { return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v); }
+  function isPhone(v) { var d = v.replace(/[^\d]/g, ''); return d.length >= 8 && d.length <= 15; }
+
   form.addEventListener('submit', function (e) {
-    var v = (email.value || '').trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) {
+    var v = (field.value || '').trim();
+    if (!isEmail(v) && !isPhone(v)) {
       e.preventDefault();
-      email.focus();
-      email.setAttribute('aria-invalid', 'true');
+      field.focus();
+      field.setAttribute('aria-invalid', 'true');
       return;
+    }
+    try { localStorage.setItem('hw_access', isEmail(v) ? 'email' : 'whatsapp'); } catch (err) {}
+    if (msg) {
+      msg.textContent = isEmail(v)
+        ? "You're in. Day one is on its way to your inbox. If it hasn't landed in a few minutes, look in spam and drag it out, that teaches your mail app to keep the rest."
+        : "You're in. I'll message you on WhatsApp myself with day one. The seven days are open below in the meantime.";
     }
     // The form posts into a hidden iframe: no CORS, no page reload.
     setTimeout(function () {
