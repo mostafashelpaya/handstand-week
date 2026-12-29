@@ -36,6 +36,10 @@
     </div>
   </header>
 
+  <figure class="hsclip" aria-label="A handstand held on the seafront">
+    <video src="handstand.mp4" poster="handstand.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture></video>
+  </figure>
+
   <section>
     <h2>What the seven days are</h2>
     <ul class="days">
@@ -116,6 +120,14 @@
       thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 900);
   });
+})();
+</script>
+<script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var v = document.querySelector('.hsclip video');
+    if (v) { v.removeAttribute('autoplay'); v.pause(); }
+  }
 })();
 </script>
 </body>

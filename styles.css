@@ -126,3 +126,16 @@ footer a { color: var(--ink-3); }
 
 .plain-note { margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
 .plain-note.ar { margin-top: 4px; color: var(--ink-3); }
+
+/* handstand clip */
+.hsclip {
+  margin: 26px 0 0;
+  max-width: 320px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: #0f1319;
+  line-height: 0;
+}
+.hsclip video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #0f1319; }
+@media (max-width: 380px) { .hsclip { max-width: 100%; } }
